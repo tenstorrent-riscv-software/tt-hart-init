@@ -59,8 +59,19 @@ pma_init:
     // IO: 0GB - 2GB
     PMACFG(0, PMA_REGION(0x0, 31) | PMA_IO_RELAXED | PMA_RWX)
 
-    // DRAM: 2GB - 4GB | coherent (1 << 8)
-    PMACFG(1, PMA_REGION(0x80000000, 31) | GENERIC_DRAM | (1 << 8))
+    // DRAM: 2GB - 4GB
+    li    t1, PMA_REGION(0x80000000, 31) | GENERIC_DRAM
+
+    // Bit 8 (Coherency) is set on Ascalon only
+    csrr  t2, marchid
+    li    t3, MARCHID_MASK
+    and   t2, t2, t3
+    li    t3, MARCHID_ASCALON
+    bne   t2, t3, pma_init_write
+    ori   t1, t1, (1 << 8)
+
+pma_init_write:
+    csrw  PMACFG_CSR(1), t1
     sfence.vma
     ret
 
