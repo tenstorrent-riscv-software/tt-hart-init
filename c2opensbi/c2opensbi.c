@@ -27,13 +27,6 @@ __attribute__((naked, noreturn)) void platform_entry(void) {
         "li a1, %0\n\t"         // DTB into a1
         "li t0, %1\n\t"         // OPENSBI addr
 
-        // Workaround for OpenSBI which currently does not recognize the Smrnmi
-        // extension:
-        // Set mnstatus.NMIE to 1 to enable RNMIs. Without this, a non-maskable
-        // event (NME) could jump to an uninitialized RNMI trap vector, causing
-        // undefined behavior.
-        "csrsi 0x744, 0x8\n\t"
-
         "jalr x0, t0, 0\n\t"    // jump
         :
         : "i"(DTB), "i"(OPENSBI)
