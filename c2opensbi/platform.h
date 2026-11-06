@@ -8,9 +8,7 @@
 
 // -------- Redefine default constants --------
 
-// Use default NMEVEC_MMR
-
-// Use default NMEVEC_MMR_HART_STRIDE
+// Use default core MMR file base settings
 
 // Redefine INIT_BASE_ADDR
 #undef  INIT_BASE_ADDR

@@ -91,15 +91,102 @@ file inside your platform directory. The default values are in
 #define SETUP_NMEVEC
     Setup early NME vector trap.
 
-#define NMEVEC_MMR           0x42000028
-    NMEVEC MMR address to setup early exception handler for safety.
-
-#define NMEVEC_MMR_HART_STRIDE 0x10000
-    Per-hart stride value to find the corresponding NMEVEC MMR.
-
 #define INIT_BASE_ADDR            0x0
     Used to link the ELF file.
 ```
+
+**Core MMR File Base:**
+The early NME handler is installed through the core MMR file of each hart.
+Its base address is calculated from mhartid:
+
+```
+mhartid: |      cluster_id      |      core_id      |
+         | MHARTID_CLUSTER_BITS | MHARTID_CORE_BITS |
+
+base = CORE_MMR_BASE_FORMULA(cluster_id, core_id)
+```
+
+The following can be redefined in `platform.h`, from the simplest change to
+the most flexible one:
+
+```
+#define MHARTID_LAYOUT            MHARTID_LAYOUT_BITS(4, 3)
+    mhartid layout representation: number of cluster_id bits (1 byte),
+    number of core_id bits (1 byte). Built with
+    MHARTID_LAYOUT_BITS(cluster_bits, core_bits). A platform sets it to
+    the mhartid layout of its SoC.
+
+#define MHARTID_CORE_BITS         3
+#define MHARTID_CLUSTER_BITS      4
+    Number of core_id and cluster_id bits in mhartid, taken from
+    MHARTID_LAYOUT.
+
+#define MMR_BASE                  0x40000000
+    Base address of MMR region.
+
+#define MMR_M_OFFSET              (1 << 25)
+#define MMR_CLUSTER_SHIFT         21
+#define MMR_CORE_SHIFT            16
+    Constants of the default formula:
+    MMR_BASE + MMR_M_OFFSET + (cluster_id << MMR_CLUSTER_SHIFT) +
+    (core_id << MMR_CORE_SHIFT)
+
+#define CORE_MMR_BASE_FORMULA(base, cluster, core, tmp)
+    Assembly macro calculating the core MMR file base into the base register
+    from the cluster and core registers. base may be the same register as
+    cluster; cluster, core and tmp may be clobbered.
+```
+
+These constants are already defined when `platform.h` is included, so
+redefine them with `#undef` and `#define`. A redefinition inside `#ifndef`
+has no effect. A constant the platform doesn't redefine can also be set at
+build time with `-D`. Quote a value with parentheses or spaces for the shell:
+
+```
+make EXTRA_CFLAGS="-DMHARTID_LAYOUT='MHARTID_LAYOUT_BITS(5, 1)'" c2opensbi
+```
+
+A platform with a different MMR region base:
+
+```
+#undef  MMR_BASE
+#define MMR_BASE                  0x80000000
+```
+
+The same at build time: `make EXTRA_CFLAGS="-DMMR_BASE=0x80000000" handoff`.
+
+A platform with 32 clusters. In the default layout, the M-mode bit of the MMR
+address is right above the cluster_id field, so it moves too:
+
+```
+#undef  MHARTID_CLUSTER_BITS
+#define MHARTID_CLUSTER_BITS      5
+
+#undef  MMR_M_OFFSET
+#define MMR_M_OFFSET              (1 << 26)
+```
+
+A platform with its own formula, with a fixed per-cluster stride:
+
+```
+#undef  MMR_BASE
+#define MMR_BASE                  0x80000000
+
+#undef  MHARTID_CLUSTER_BITS
+#define MHARTID_CLUSTER_BITS      2
+
+#undef  CORE_MMR_BASE_FORMULA
+#define CORE_MMR_BASE_FORMULA(base, cluster, core, tmp) \
+    li      tmp, 0x1000000;  /* cluster stride */ \
+    mul     base, cluster, tmp; \
+    slli    tmp, core, 18;   /* core stride */ \
+    add     base, base, tmp; \
+    li      tmp, MMR_BASE; \
+    add     base, base, tmp
+```
+
+If a formula cannot be expressed with a macro, a platform can provide its own
+`core_mmr_base` function. See `init/init.S` for the calling convention.
 
 **PMA:**
 The generic `pma_init` in `init/init.S` sets up a default PMA map. A platform

@@ -27,17 +27,32 @@ nmevec:
 .option pop
     IDLE()
 
-set_nmevec:
-    # t0 = base of NME MMR region
-    li      t0, NMEVEC_MMR
-
-    # t1 = hart id
+// Core MMR file base address of the current hart, calculated from mhartid.
+// Called with "jal t0, core_mmr_base" to not use ra, so it can be called
+// without stack. Returns the address in t2, clobbers t1, t3.
+// A platform can provide its own core_mmr_base with the same convention.
+.weak core_mmr_base
+core_mmr_base:
     csrr    t1, mhartid
 
-    # t2 = hart-specific MMR address = base + (hart_id * STRIDE)
-    li      t4, NMEVEC_MMR_HART_STRIDE
-    mul     t2, t1, t4       # t2 = hart_id * stride
-    add     t2, t2, t0       # t2 = base + hart_id*stride
+    # t2 = cluster_id
+    srli    t2, t1, MHARTID_CORE_BITS
+    li      t3, (1 << MHARTID_CLUSTER_BITS) - 1
+    and     t2, t2, t3
+
+    # t1 = core_id
+    li      t3, (1 << MHARTID_CORE_BITS) - 1
+    and     t1, t1, t3
+
+    # t2 = core MMR file base
+    CORE_MMR_BASE_FORMULA(t2, t2, t1, t3)
+
+    jr      t0
+
+set_nmevec:
+    # t2 = hart-specific MMR address = core MMR file base + NMEVEC offset
+    jal     t0, core_mmr_base
+    addi    t2, t2, NMEVEC_MMR_OFFSET
 
     # t3 = address of nmevec handler
     la      t3, nmevec
