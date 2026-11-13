@@ -266,6 +266,11 @@ The `c2opensbi` directory provides an example demonstrating how to:
 4. Alternatively, override these constants dynamically at build time using
    `EXTRA_CFLAGS`, e.g., `make EXTRA_CFLAGS="-DOPENSBI=0x80010000LU \
     -DDTB=0x83205000LU" c2opensbi`.
+5. Boot OpenSBI fw_dynamic by defining `FW_DYNAMIC_NEXT_ADDR`, the address of
+   the stage after OpenSBI, in `platform.h`, e.g.,
+   `#define FW_DYNAMIC_NEXT_ADDR 0x80200000LU`, or at build time, e.g.,
+   `make EXTRA_CFLAGS="-DFW_DYNAMIC_NEXT_ADDR=0x80200000LU" c2opensbi`. The
+   handoff then passes `struct fw_dynamic_info` in a2.
 
 **handoff:**
 The `handoff` directory provides a minimalist, assembly-only platform
