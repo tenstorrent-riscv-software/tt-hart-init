@@ -14,24 +14,16 @@
 #include "helpers.h"
 #include "helpers-c.h"
 #include "platform.h"
+#include "opensbi.h"
 
 
 // In CLANG 'naked' functions can't use any non-ASM statement, so in order to
 // jump to normal 'main' we have to call setup_stack() first. As this is a
 // minimalist example, skip 'main'.
 __attribute__((naked, noreturn)) void platform_entry(void) {
-    asm volatile(
-        "jal pma_init\n"
+    asm volatile("jal pma_init");
 
-        "csrr a0, mhartid\n\t"  // hart ID into a0
-        "li a1, %0\n\t"         // DTB into a1
-        "li t0, %1\n\t"         // OPENSBI addr
-
-        "jalr x0, t0, 0\n\t"    // jump
-        :
-        : "i"(DTB), "i"(OPENSBI)
-        : "a0","a1","t0"
-    );
+    C_OPENSBI_HANDOFF();
 
     C_IDLE();
 }
