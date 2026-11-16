@@ -4,6 +4,7 @@
  */
 
 #include "helpers.h"
+#include "pma.h"
 
 #include "platform_defaults.h"
 
@@ -49,14 +50,17 @@ set_nmevec:
 
     ret
 
+// DRAM attributes
+#define GENERIC_DRAM    (PMA_MEMORY | PMA_CACHEABLE | PMA_AMO | PMA_RWX)
+
 // Generic PMA init, might be redefined by platform
 .weak pma_init
 pma_init:
-    // pmacfg: size<<58 | addr<<12 | coh<<8 | cache<<7 | amo<<5 | type<<3 | perm<<0
-    li    t0, 0x7c0000000000000f
-    csrw  0x7e0, t0
-    li    t1, 0x7c000000800001e7
-    csrw  0x7e1, t1
+    // IO: 0GB - 2GB
+    PMACFG(0, PMA_REGION(0x0, 31) | PMA_IO_RELAXED | PMA_RWX)
+
+    // DRAM: 2GB - 4GB | coherent (1 << 8)
+    PMACFG(1, PMA_REGION(0x80000000, 31) | GENERIC_DRAM | (1 << 8))
     sfence.vma
     ret
 

@@ -101,6 +101,15 @@ file inside your platform directory. The default values are in
     Used to link the ELF file.
 ```
 
+**PMA:**
+The generic `pma_init` in `init/init.S` sets up a default PMA map. A platform
+with a different memory map provides its own `pma_init`. `include/pma.h` has
+macros to build and write pmacfg values, for example:
+
+```
+PMACFG(11, PMA_REGION(0x80000000, 31) | PMA_IO_CHANNEL1 | PMA_RWX)
+```
+
 **CPU Detection:**
 By default, the code will hang if the CPU marchid is not recognized. This
 ensures that the code only runs on validated hardware. For testing on
