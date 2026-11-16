@@ -94,13 +94,8 @@ each commit with `git commit -s` to add a `Signed-off-by` line certifying that:
 
 ### AI Attribution
 
-Contributions developed using AI tools should include an `Assisted-by` tag in
-the commit message:
-
-    Assisted-by: AGENT_NAME:MODEL_VERSION
-
-where `AGENT_NAME` is the AI tool or framework and `MODEL_VERSION` is the model
-version, when it can be identified.
+Contributions developed using AI tools are permitted, no Assisted-by tag is
+needed.
 
 ## Code of Conduct
 
