@@ -234,6 +234,9 @@ cpu_init:
 #if ASCALON_VXRM_OFF
     CSR_SET(C_FECFG2, C_FECFG2_DIS_CSR_VXRM_OPT)
 #endif
+#if ASCALON_LSCFG2_8_9
+    CSR_SET(C_LSCFG2, (1 << 8) | (1 << 9))
+#endif
 
     j       cpu_init_ret
 

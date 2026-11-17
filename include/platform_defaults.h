@@ -16,6 +16,7 @@
 // Internal CSRs
 #define C_FECFG2                    0xBC2
 #define C_FECFG2_DIS_CSR_VXRM_OPT   (1 << 24)
+#define C_LSCFG2                    0xBD2
 
 // Setup early NME vector trap
 #define SETUP_NMEVEC
@@ -28,6 +29,10 @@
 
 #ifndef ASCALON_VXRM_OFF
 #define ASCALON_VXRM_OFF            1
+#endif
+
+#ifndef ASCALON_LSCFG2_8_9
+#define ASCALON_LSCFG2_8_9          1
 #endif
 
 // -------- Core MMR file base --------
