@@ -18,6 +18,7 @@
 #define C_FECFG2_DIS_CSR_VXRM_OPT   (1 << 24)
 #define C_LSCFG2                    0xBD2
 #define C_LSCFG10                   0xBDA
+#define C_LSCFG11                   0xBDB
 
 // Setup early NME vector trap
 #define SETUP_NMEVEC
@@ -38,6 +39,10 @@
 
 #ifndef ASCALON_LSCFG10_35
 #define ASCALON_LSCFG10_35          1
+#endif
+
+#ifndef ASCALON_LSCFG11_16
+#define ASCALON_LSCFG11_16          1
 #endif
 
 // -------- Core MMR file base --------

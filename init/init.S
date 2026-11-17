@@ -240,6 +240,9 @@ cpu_init:
 #if ASCALON_LSCFG10_35
     CSR_SET(C_LSCFG10, 1 << 35)
 #endif
+#if ASCALON_LSCFG11_16
+    CSR_SET(C_LSCFG11, 1 << 16)
+#endif
 
     j       cpu_init_ret
 
