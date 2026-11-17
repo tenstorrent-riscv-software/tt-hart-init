@@ -20,6 +20,9 @@
 #define C_LSCFG10                   0xBDA
 #define C_LSCFG11                   0xBDB
 
+// menvcfg fields
+#define MENVCFG_FIOM                (1 << 0)
+
 // Setup early NME vector trap
 #define SETUP_NMEVEC
 
@@ -43,6 +46,10 @@
 
 #ifndef ASCALON_LSCFG11_16
 #define ASCALON_LSCFG11_16          1
+#endif
+
+#ifndef ASCALON_MENVCFG_FIOM
+#define ASCALON_MENVCFG_FIOM        1
 #endif
 
 // -------- Core MMR file base --------

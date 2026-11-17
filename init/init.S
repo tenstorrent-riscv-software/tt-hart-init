@@ -243,6 +243,9 @@ cpu_init:
 #if ASCALON_LSCFG11_16
     CSR_SET(C_LSCFG11, 1 << 16)
 #endif
+#if ASCALON_MENVCFG_FIOM
+    CSR_SET(menvcfg, MENVCFG_FIOM)
+#endif
 
     j       cpu_init_ret
 
