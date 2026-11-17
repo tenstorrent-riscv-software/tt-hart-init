@@ -42,5 +42,9 @@
 // A C wrapper to execute the IDLE assembly loop
 #define C_IDLE() asm volatile (STRINGIFY(IDLE()))
 
+// Set the mask bits in a CSR. Clobbers t0.
+#define CSR_SET(csr, mask) \
+    li   t0, mask; \
+    csrs csr, t0
 
 #endif /* HELPERS_H */

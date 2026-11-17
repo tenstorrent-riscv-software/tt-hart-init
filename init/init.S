@@ -230,9 +230,10 @@ cpu_init:
     call    fmv_init
     call    vec_init
 
-    // Disable optimization for Vxrm access
-    li      t0, C_FECFG2_DIS_CSR_VXRM_OPT
-    csrs    C_FECFG2, t0
+    // CSR settings, see the "CSR settings" section of platform_defaults.h
+#if ASCALON_VXRM_OFF
+    CSR_SET(C_FECFG2, C_FECFG2_DIS_CSR_VXRM_OPT)
+#endif
 
     j       cpu_init_ret
 

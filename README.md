@@ -213,6 +213,12 @@ when the marchid doesn't match a known CPU and RELAXED_MARCHID is set. This
 allows testing platform code on platforms that don't implement correct
 marchid values.
 
+**CSR Settings:**
+`cpu_init` applies the CPU-specific CSR settings in the "CSR settings" section
+of `include/platform_defaults.h`. Each constant there is 1 by default, 0
+disables its setting. A platform can redefine them according to its chosen
+configuration.
+
 **Linker and Relocatability:**
 The code is designed to be fully relocatable. The `INIT_BASE` variable in
 the linker script (`init/init.ld`) is set to `0x0` by default. While the code

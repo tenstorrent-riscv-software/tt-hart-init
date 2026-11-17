@@ -20,6 +20,16 @@
 // Setup early NME vector trap
 #define SETUP_NMEVEC
 
+// -------- CSR settings --------
+//
+// CPU-specific CSR settings applied by cpu_init. Each constant is 1 by
+// default, 0 disables its setting. A platform can redefine them according
+// to its chosen configuration.
+
+#ifndef ASCALON_VXRM_OFF
+#define ASCALON_VXRM_OFF            1
+#endif
+
 // -------- Core MMR file base --------
 //
 // mhartid: |      cluster_id      |      core_id      |
