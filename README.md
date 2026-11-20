@@ -204,7 +204,7 @@ incomplete simulators or development platforms, you can relax the marchid
 check (this will skip CPU-specific initialization):
 
 ```
-make handoff CFLAGS="-DRELAXED_MARCHID"
+make EXTRA_CFLAGS="-DRELAXED_MARCHID" handoff
 ```
 
 Note: Generic initialization (GPR, NME vector setup) always runs regardless
