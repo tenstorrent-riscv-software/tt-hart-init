@@ -23,8 +23,10 @@
 // menvcfg fields
 #define MENVCFG_FIOM                (1 << 0)
 
-// Setup early NME vector trap
-#define SETUP_NMEVEC
+// Setup early NME vector trap, 1 by default, 0 disables it
+#ifndef SETUP_NMEVEC
+#define SETUP_NMEVEC                1
+#endif
 
 // -------- CSR settings --------
 //

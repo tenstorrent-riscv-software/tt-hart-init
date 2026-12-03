@@ -88,8 +88,9 @@ file inside your platform directory. The default values are in
 `include/platform_defaults.h`:
 
 ```
-#define SETUP_NMEVEC
-    Setup early NME vector trap.
+#define SETUP_NMEVEC              1
+    Setup early NME vector trap, 0 disables it, e.g.
+    make EXTRA_CFLAGS="-DSETUP_NMEVEC=0" c2opensbi
 
 #define INIT_BASE_ADDR            0x0
     Used to link the ELF file.

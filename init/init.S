@@ -279,8 +279,8 @@ platform_entry:
 _start:
     GPR_INIT_DESTRUCTIVE()
 
-    // Setup NME vector for safety if SETUP_NMEVEC is defined
-#ifdef SETUP_NMEVEC
+    // Setup NME vector for safety if SETUP_NMEVEC is set
+#if SETUP_NMEVEC
     call    set_nmevec
 #endif
 
