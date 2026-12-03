@@ -42,6 +42,9 @@
 // Cacheable, for main memory
 #define PMA_CACHEABLE               (1 << 7)
 
+// Coherency
+#define PMA_COHERENT                (1 << 8)
+
 // Write settings to pmacfg<idx>. Clobbers t0.
 #define PMACFG(idx, settings) \
     li   t0, settings; \
